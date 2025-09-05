@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Bed Availability</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+<!-- Header -->
+<header>
+    <h1>Hospital Bed Availability</h1>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search hospital, city, or state..." />
+        <button id="locateBtn">📍 Use Location</button>
+        <button id="refreshBtn">🔄 Refresh</button>
+        <label>
+            <input type="checkbox" id="liveToggle" checked />
+            Live Updates
+        </label>
+    </div>
+    <div class="filters">
+        <select id="stateFilter">
+            <option value="">Select State</option>
+        </select>
+        <select id="cityFilter">
+            <option value="">Select City</option>
+        </select>
+        <select id="bedFilter">
+            <option value="">All Beds</option>
+            <option value="icu">ICU</option>
+            <option value="oxygen">Oxygen</option>
+            <option value="general">General</option>
+        </select>
+        <input type="number" id="distanceFilter" placeholder="Max distance (km)" />
+        <select id="sortFilter">
+            <option value="distance">Sort by Distance</option>
+            <option value="availability">Sort by Availability</option>
+        </select>
+    </div>
+</header>
+
+<!-- Hospital Cards -->
+<main id="hospitalList"></main>
+
+<!-- Map -->
+<section id="map"></section>
+
+<!-- Toast Notifications -->
+<div id="toast"></div>
+
+<!-- JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
